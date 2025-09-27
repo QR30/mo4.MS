@@ -1,0 +1,98 @@
+/* ===== صفحة من نحن ===== */
+
+.about-content {
+  padding-top: 2rem;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #00996b;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.about-content p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  line-height: 1.7;
+  color: #004d40;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.about-content p:hover {
+  transform: translateX(5px);
+}
+
+.about-content h2 {
+  color: #00695c;
+  font-size: 1.6rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-content ul {
+  list-style: none;
+  padding: 0;
+  max-width: 700px;
+}
+
+.about-content ul li {
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  color: #004d40;
+  position: relative;
+  padding-right: 25px;
+}
+
+.about-content ul li i {
+  color: #00796b;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.about-content a {
+  color: #00796b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.about-content a:hover {
+  text-decoration: underline;
+}
+
+/* الوضع الليلي */
+body.dark-mode .about-content h1,
+body.dark-mode .about-content h2,
+body.dark-mode .about-content p,
+body.dark-mode .about-content ul li {
+  color: #b2dfdb;
+}
+
+body.dark-mode .about-content a {
+  color: #80cbc4;
+}
+
+/* حركة ناعمة */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* استجابة الهاتف */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  .about-content ul li {
+    font-size: 1rem;
+  }
+}

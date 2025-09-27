@@ -1,0 +1,53 @@
+/* تنسيق صفحة التفسير والتدبر */
+
+.page-title {
+  text-align: center;
+  color: #00996b;
+  margin-top: 1.5rem;
+  font-size: 2rem;
+}
+
+.tafseer-box {
+  background-color: #ffffff;
+  border: 1.5px solid #00996b;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .tafseer-box {
+  background-color: #00251f;
+  color: #a0d8d3;
+  border-color: #004d40;
+}
+
+.tafseer-box h2 {
+  color: #004d40;
+  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+}
+
+.tafseer-box p {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* استجابة الجوال */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .tafseer-box {
+    padding: 1rem;
+  }
+
+  .tafseer-box h2 {
+    font-size: 1.1rem;
+  }
+
+  .tafseer-box p {
+    font-size: 1rem;
+  }
+}

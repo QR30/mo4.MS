@@ -1,0 +1,82 @@
+.lessons-content {
+  padding-top: 2rem;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.lessons-content h1 {
+  color: #00996b;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+.lessons-content p {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #004d40;
+  margin-bottom: 2rem;
+}
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.lesson-card {
+  background-color: #ffffff;
+  border: 1.5px solid #00996b;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.lesson-card:hover {
+  transform: scale(1.02);
+}
+
+.lesson-card iframe {
+  width: 100%;
+  height: 200px;
+  border: none;
+}
+
+.lesson-card h3 {
+  padding: 1rem;
+  font-size: 1.1rem;
+  color: #004d40;
+  text-align: center;
+}
+
+/* الوضع الليلي */
+body.dark-mode .lesson-card {
+  background-color: #00251f;
+  border-color: #004d40;
+}
+
+body.dark-mode .lesson-card h3 {
+  color: #a0d8d3;
+}
+
+body.dark-mode .lessons-content p,
+body.dark-mode .lessons-content h1 {
+  color: #a0d8d3;
+}
+
+/* أنيميشن */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* استجابة الهاتف */
+@media (max-width: 768px) {
+  .lessons-content h1 {
+    font-size: 2rem;
+  }
+
+  .lessons-content p {
+    font-size: 1rem;
+  }
+}

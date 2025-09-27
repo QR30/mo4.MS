@@ -1,0 +1,94 @@
+/* تنسيق صفحة الأسئلة الشائعة */
+
+.page-title {
+  text-align: center;
+  color: #00996b;
+  margin-top: 1rem;
+  font-size: 2rem;
+}
+
+.faq-item {
+  background-color: #ffffff;
+  border: 1.5px solid #00996b;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .faq-item {
+  background-color: #00251f;
+  color: #a0d8d3;
+  border-color: #004d40;
+}
+
+.faq-item h2 {
+  color: #004d40;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.faq-item p {
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+  padding-left: 0.5rem;
+  font-size: 1rem;
+}
+
+
+.faq-answer {
+  opacity: 0;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px;
+  margin-top: 0.5rem;
+  opacity: 1;
+}
+
+.faq-question {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 25px;
+}
+
+.faq-question::after {
+  content: "\f107"; /* أيقونة السهم من فونت أوسم */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.01s ease;
+}
+
+.faq-item.active .faq-question::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* استجابة موبايل */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .faq-item {
+    padding: 1rem;
+  }
+
+  .faq-item h2 {
+    font-size: 1.1rem;
+  }
+
+  .faq-item p {
+    font-size: 1rem;
+  }
+}

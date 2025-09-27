@@ -1,0 +1,138 @@
+/* ========== تنسيقات عامة للنموذج ========== */
+.contact-form-section {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 153, 107, 0.3);
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+.contact-form-section h2 {
+  text-align: center;
+  color: #00996b;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* ========== تنسيق تخطيط النموذج ========== */
+.form-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.form-layout .form-side,
+.form-layout .image-side {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* ========== تنسيق الصورة ========== */
+.image-side img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* ========== تنسيقات النموذج الداخلي ========== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #004d40;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #00996b;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Cairo', sans-serif;
+  background-color: #fafafa;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #004d40;
+  box-shadow: 0 0 5px #004d40;
+}
+
+/* ========== زر الإرسال ========== */
+.send-button {
+  background-color: #00996b;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.send-button:hover {
+  background-color: #004d40;
+}
+
+.send-button i {
+  margin-left: 0.5rem;
+}
+
+/* ========== قسم السوشيال ميديا ========== */
+.social-contact {
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+
+.social-contact h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #004d40;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.social-icons img {
+  width: 65px;
+  height: 65px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* ========== استجابة للجوال ========== */
+@media (max-width: 768px) {
+  .contact-form {
+    width: 100%;
+  }
+}

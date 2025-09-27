@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>إنشاء منشور جديد</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-mart@5.4.0/dist/browser/style.css" />
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/emoji-mart@5.4.0/dist/browser.js"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to right, #00b6b6, #00859c, #00505e, #00434e);
+      margin: 0;
+      padding: 2rem;
+      color: #004d40;
+    }
+
+    h1 {
+      text-align: center;
+      color: #001422;
+      margin-bottom: 2rem;
+    }
+
+    .post-form {
+      max-width: 700px;
+      background-color: #ffffff;
+      padding: 2rem;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #00c4a9;
+      border-radius: 8px;
+      font-size: 1rem;
+      resize: vertical;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #00796b;
+      outline: none;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    .preview, .generated-code {
+      margin-top: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .forum-post {
+      background-color: rgba(0, 120, 100, 0.05);
+      border: 1px solid #00bfa5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .forum-post h2,
+    .forum-post h3 {
+      color: #004d40;
+      margin-bottom: 1rem;
+    }
+
+    .forum-post p {
+      line-height: 1.7;
+      color: #333;
+      text-align: justify;
+    }
+
+    .forum-post img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    #generatedCode {
+      width: 100%;
+      height: 200px;
+      font-family: monospace;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .copy-btn {
+      margin-top: 0.5rem;
+      background-color: #009688;
+    }
+
+    .copy-btn:hover {
+      background-color: #00695c;
+    }
+
+    .emoji-picker {
+        z-index: 9999 !important;
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <h1>✍️ إنشاء منشور جديد</h1>
+
+  <div class="post-form">
+    <div class="form-group">
+      <label for="post-title">عنوان الموضوع:</label>
+      <input type="text" id="post-title" placeholder="اكتب عنوان الموضوع هنا">
+    </div>
+
+    <div class="form-group">
+      <label for="post-image">رابط الصورة (اختياري):</label>
+      <input type="text" id="post-image" placeholder="https://example.com/image.jpg">
+    </div>
+
+    <div class="form-group">
+      <label for="image-upload">إرفاق صورة:</label>
+      <input type="file" id="image-upload" accept="image/*">
+    </div>
+
+    <!-- فيديو من رابط -->
+    <div class="form-group">
+        <label for="post-video-url">رابط الفيديو (اختياري):</label>
+        <input type="text" id="post-video-url" placeholder="https://www.youtube.com/embed/xyz أو mp4 مباشر">
+    </div>
+
+    <!-- فيديو من الجهاز -->
+    <div class="form-group">
+        <label for="post-video-file">أو اختر فيديو من جهازك:</label>
+        <input type="file" id="post-video-file" accept="video/*">
+    </div>
+
+<!-- زر الإيموجي -->
+<button id="emojiBtn">😊</button>
+
+<!-- مكان إظهار الإيموجي بيكر -->
+<div id="emojiPickerContainer" style="position: relative;"></div>
+
+
+    <div class="form-group">
+      <label for="post-content">محتوى الموضوع:</label>
+      <textarea id="post-content" rows="6" placeholder="اكتب محتوى الموضوع..."></textarea>
+    </div>
+
+    <button onclick="publishPost()">توليد الكود</button>
+  </div>
+
+  <!-- المعاينة -->
+  <div class="preview" id="postPreview"></div>
+
+  <!-- الكود الجاهز للنسخ -->
+  <div class="generated-code" id="codeContainer" style="display:none;">
+    <label>📋 الكود الجاهز:</label>
+    <textarea id="generatedCode" readonly></textarea>
+    <button class="copy-btn" onclick="copyCode()">نسخ الكود</button>
+  </div>
+
+<script>
+  // دالة عرض الإيموجي بيكر من مكتبة EmojiMart
+  document.addEventListener("DOMContentLoaded", function () {
+    const textarea = document.querySelector("#post-content");
+    const button = document.querySelector("#emojiBtn");
+    const pickerContainer = document.getElementById("emojiPickerContainer");
+
+    let pickerVisible = false;
+
+    const picker = new EmojiMart.Picker({
+      onEmojiSelect: (emoji) => {
+        insertAtCursor(textarea, emoji.native);
+        pickerContainer.innerHTML = "";
+        pickerVisible = false;
+      },
+      locale: 'ar',
+      previewPosition: 'none',
+      searchPosition: 'top',
+      theme: 'light',
+    });
+
+    button.addEventListener("click", () => {
+      if (pickerVisible) {
+        pickerContainer.innerHTML = "";
+        pickerVisible = false;
+      } else {
+        pickerContainer.innerHTML = "";
+        pickerContainer.appendChild(picker);
+        pickerVisible = true;
+      }
+    });
+
+    function insertAtCursor(input, text) {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const before = input.value.substring(0, start);
+      const after = input.value.substring(end);
+      input.value = before + text + after;
+      input.selectionStart = input.selectionEnd = start + text.length;
+      input.focus();
+    }
+  });
+
+  // دالة تحويل روابط يوتيوب إلى embed
+  function getEmbedUrl(url) {
+    try {
+      const parsedUrl = new URL(url);
+      if (parsedUrl.hostname.includes('youtube.com')) {
+        const videoID = parsedUrl.searchParams.get('v');
+        if (videoID) return `https://www.youtube.com/embed/${videoID}`;
+      } else if (parsedUrl.hostname.includes('youtu.be')) {
+        const videoID = parsedUrl.pathname.substring(1);
+        if (videoID) return `https://www.youtube.com/embed/${videoID}`;
+      }
+      return url;
+    } catch {
+      return url;
+    }
+  }
+
+  // دالة توليد الكود والمعاينة
+  function publishPost() {
+    const title = document.getElementById('post-title').value.trim();
+    const textarea = document.getElementById('post-content');
+    const content = textarea.value.trim();
+    const imageUrl = document.getElementById('post-image').value.trim();
+    const videoUrl = document.getElementById('post-video-url').value.trim();
+    const videoFile = document.getElementById('post-video-file').files[0];
+
+    const preview = document.getElementById('postPreview');
+    const codeContainer = document.getElementById('codeContainer');
+    const codeBox = document.getElementById('generatedCode');
+
+    if (!title || !content) {
+      alert("الرجاء ملء العنوان والمحتوى.");
+      return;
+    }
+
+    const date = new Date().toLocaleDateString('ar-EG');
+    let imageTag = imageUrl ? `<img src="${imageUrl}" alt="صورة للموضوع">` : "";
+    let videoTag = "";
+
+    if (videoFile) {
+      const fileURL = URL.createObjectURL(videoFile);
+      videoTag = `<video controls style="max-width:100%; border-radius:10px;">
+                    <source src="${fileURL}" type="${videoFile.type}">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                  </video>`;
+    } else if (videoUrl) {
+      const embedUrl = getEmbedUrl(videoUrl);
+      if (embedUrl.includes("youtube.com/embed")) {
+        videoTag = `<iframe width="100%" height="315" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        videoTag = `<video controls style="max-width:100%; border-radius:10px;">
+                      <source src="${embedUrl}">
+                      متصفحك لا يدعم تشغيل الفيديو.
+                    </video>`;
+      }
+    }
+
+    const htmlCode = `
+<div class="forum-post" data-title="${title}">
+  <h3>${title}</h3>
+  ${imageTag}
+  ${videoTag}
+  <p>${content.replace(/\n/g, "<br>")}</p>
+  <small>${date}</small>
+</div>`.trim();
+
+    preview.innerHTML = `
+      <div class="forum-post">
+        <h2>${title}</h2>
+        ${imageTag}
+        ${videoTag}
+        <p>${content.replace(/\n/g, "<br>")}</p>
+        <small>تم النشر بتاريخ: ${date}</small>
+      </div>
+    `;
+
+    codeBox.value = htmlCode;
+    codeContainer.style.display = "block";
+  }
+
+  // دالة نسخ الكود
+  function copyCode() {
+    const codeBox = document.getElementById('generatedCode');
+    codeBox.select();
+    document.execCommand('copy');
+    alert("✅ تم نسخ الكود!");
+  }
+</script>
+
+</body>
+</html>

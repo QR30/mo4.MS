@@ -1,0 +1,112 @@
+/* تنسيق صفحة الأحاديث */
+.page-title {
+  text-align: center;
+  color: #00996b;
+  margin-top: 1rem;
+  font-size: 2rem;
+}
+
+body.dark-mode .hadith-box {
+  background-color: #00251f;
+  color: #a0d8d3;
+  border-color: #004d40;
+}
+
+.hadith-box h2 {
+  color: #004d40;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.hadith-box p {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* أزرار التنقل بين الأحاديث */
+.hadith-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.nav-button {
+  background-color: #00996b;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:hover {
+  background-color: #004d40;
+}
+
+body.dark-mode .nav-button {
+  background-color: #004d40;
+  color: #a0d8d3;
+}
+
+body.dark-mode .nav-button:hover {
+  background-color: #00695c;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .hadith-box {
+    padding: 1rem;
+  }
+
+  .hadith-box h2 {
+    font-size: 1.1rem;
+  }
+
+  .hadith-box p {
+    font-size: 1rem;
+  }
+}
+
+
+
+
+.hadith-category {
+  margin-bottom: 3rem;
+  padding: 1rem;
+  background-color: #f9f9f900; /* بوكس الشفاف */
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.hadith-category h2 {
+  color: #00996b;
+  margin-bottom: 1rem;
+  border-right: 4px solid #00996b;
+  padding-right: 10px;
+}
+
+.hadith-box {
+  background-color: rgb(52, 126, 120);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+.hadith-box h3 {
+  color: #004d40;
+  margin-bottom: 0.5rem;
+}
+
+.hadith-box p {
+  font-size: 1rem;
+  line-height: 1.8;
+}

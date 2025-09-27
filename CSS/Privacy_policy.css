@@ -1,0 +1,33 @@
+.privacy-content {
+  max-width: 700px;
+  margin: 2rem auto;
+  background-color: #004b3e; /* لون خفيف داخل البوكس */
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  color: #00c9a7;
+  line-height: 1.6;
+  font-size: 1.1rem; /* حجم خط مريح على الكمبيوتر */
+}
+
+h1 {
+  text-align: center;
+}
+
+/* للجوال (وخصوصاً الطولي) */
+@media (max-width: 768px) {
+  .privacy-content {
+    width: 90%;
+    padding: 1rem 1.2rem;
+    margin: 1.5rem auto;
+    font-size: 0.9rem; /* نصغر حجم الخط */
+    background-color: #d0ede7; /* لون أفتح شوي للجوال */
+  }
+}
+
+.contact-link {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.2s ease;
+}

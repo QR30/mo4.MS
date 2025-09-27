@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أحاديث نبوية - رحلة مع القرآن</title>
+
+  <!-- ملفات CSS -->
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="stylesheet" href="CSS/ahadith.css" />
+
+  <link rel="icon" href="Images/mo4.jpg" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.0/css/all.css" crossorigin="anonymous"/>
+</head>
+<body class="light-mode">
+<div class="wave"></div>
+
+<div class="bubbles">
+  <div class="bubble" style="left: 10%; --delay: 0s;"></div>
+  <div class="bubble" style="left: 25%; --delay: 2s;"></div>
+  <div class="bubble" style="left: 40%; --delay: 4s;"></div>
+  <div class="bubble" style="left: 55%; --delay: 1s;"></div>
+  <div class="bubble" style="left: 70%; --delay: 3s;"></div>
+  <div class="bubble" style="left: 85%; --delay: 5s;"></div>
+  <div class="bubble" style="left: 90%; --delay: 6s;"></div>
+</div>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="header-content">
+      <img src="Images/٨.png" alt="شعار القناة" class="logo" id="site-logo"/>
+      <nav>
+          <ul class="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="quran-listen.html">الإستماع</a></li>
+          <li><a href="tafseer.html">تفسير وتدبر</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="lessons.html">دروس</a></li>
+          <li><a href="ahadith.html" class="active">أحاديث نبوية</a></li>
+          <li><a href="Forum.html">المنتدى</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <button onclick="toggleMode()" class="mode-toggle">🌓</button>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+<main class="container">
+  <h1 class="page-title">أحاديث نبوية حسب المواضيع</h1>
+
+  <!-- قسم العقيدة -->
+  <section class="hadith-category">
+    <h2>📌 أحاديث في العقيدة</h2>
+
+    <div class="hadith-box">
+      <h3>حديث التوحيد</h3>
+      <p>قال ﷺ: "من قال لا إله إلا الله وكفر بما يعبد من دون الله، حرم ماله ودمه..."  
+      <br><small>[رواه مسلم]</small></p>
+    </div>
+
+    <div class="hadith-box">
+      <h3>الإيمان بالقدر</h3>
+      <p>قال ﷺ: "آمنت بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره..."  
+      <br><small>[متفق عليه]</small></p>
+    </div>
+
+   <!-- أزرار التنقل الخاصة بهذا القسم -->
+   <div class="hadith-navigation">
+     <button class="nav-button prev">الحديث السابق</button>
+     <button class="nav-button next">الحديث التالي</button>
+   </div>
+
+  </section>
+
+  <!-- قسم الفقه -->
+  <section class="hadith-category">
+    <h2>📌 أحاديث في الفقه</h2>
+
+    <div class="hadith-box">
+      <h3>حديث في الطهارة</h3>
+      <p>قال ﷺ: "الطهور شطر الإيمان..."  
+      <br><small>[رواه مسلم]</small></p>
+    </div>
+
+    <div class="hadith-box">
+      <h3>حديث في الصلاة</h3>
+      <p>قال ﷺ: "العهد الذي بيننا وبينهم الصلاة، فمن تركها فقد كفر."  
+      <br><small>[رواه الترمذي]</small></p>
+    </div>
+      <!-- أزرار التنقل الخاصة بهذا القسم -->
+  <div class="hadith-navigation">
+    <button class="nav-button prev">الحديث السابق</button>
+    <button class="nav-button next">الحديث التالي</button>
+  </div>
+
+  </section>
+
+  <!-- قسم الأخلاق -->
+  <section class="hadith-category">
+    <h2>📌 أحاديث في الأخلاق</h2>
+
+    <div class="hadith-box">
+      <h3>حسن الخلق</h3>
+      <p>قال ﷺ: "إن من أحبكم إليّ وأقربكم مني مجلساً يوم القيامة أحاسنكم أخلاقاً."  
+      <br><small>[رواه الترمذي]</small></p>
+    </div>
+      <!-- أزرار التنقل الخاصة بهذا القسم -->
+  <div class="hadith-navigation">
+    <button class="nav-button prev">الحديث السابق</button>
+    <button class="nav-button next">الحديث التالي</button>
+  </div>
+
+  </section>
+
+  <!-- قسم الصدقة والآداب -->
+  <section class="hadith-category">
+    <h2>📌 أحاديث في الآداب والصدقة</h2>
+
+    <div class="hadith-box">
+      <h3>الصدقة</h3>
+      <p>قال ﷺ: "اتقوا النار ولو بشق تمرة، فإن لم تجدوا فبكلمة طيبة."  
+      <br><small>[متفق عليه]</small></p>
+    </div>
+      <!-- أزرار التنقل الخاصة بهذا القسم -->
+  <div class="hadith-navigation">
+    <button class="nav-button prev">الحديث السابق</button>
+    <button class="nav-button next">الحديث التالي</button>
+  </div>
+
+  </section>
+
+  <!-- قسم أحاديث جامعة -->
+  <section class="hadith-category">
+    <h2>📌 أحاديث نبوية جامعة</h2>
+
+    <div class="hadith-box">
+      <h3>النية</h3>
+      <p>قال ﷺ: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى..."  
+      <br><small>[متفق عليه]</small></p>
+    </div>
+
+      <!-- أزرار التنقل الخاصة بهذا القسم -->
+  <div class="hadith-navigation">
+    <button class="nav-button prev">الحديث السابق</button>
+    <button class="nav-button next">الحديث التالي</button>
+  </div>
+
+  </section>
+</main>
+
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <p>© 2025 جميع الحقوق محفوظة - رحلة مع القرآن</p>
+      <p>
+        <a href="Privacy_policy.html">سياسة الخصوصية</a>
+      </p>
+      <p>
+        <a href="https://www.instagram.com/nafasquran4" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/people/Quranmo4/61571354519453/?rdid=Jfk6eHITbOV6UPzW&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F14XcFvRfqV" class="social-icon" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://t.me/quran_mo4" class="social-icon" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="https://www.tiktok.com/@nafasquran4" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="JS/script.js"></script>
+  <script src="JS/ahadith.js"></script>
+
+</body>
+</html>

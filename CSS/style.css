@@ -1,0 +1,357 @@
+/* خط عربي */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  color: #fff;
+  background: linear-gradient(-45deg, #57F6E7, #208CA2, #30B2BE, #1a1a1a);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.wave {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 150px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%2300966b" fill-opacity="0.3" d="M0,192L48,197.3C96,203,192,213,288,202.7C384,192,480,160,576,133.3C672,107,768,85,864,96C960,107,1056,149,1152,154.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg>') repeat-x;
+  animation: waveAnimation 15s linear infinite;
+  transform: translate3d(0, 0, 0);
+  z-index: -1; /* ↓↓↓↓ */
+  pointer-events: none;
+}
+
+.bubbles {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;      /* عدلت العرض ليغطي الشاشة */
+  height: 100vh;    /* طول الشاشة كامل */
+  pointer-events: none;
+  z-index: 999;     /* خليها فوق الموجات */
+  overflow: visible; /* حتى تظهر الفقاعات خارج حدود العنصر */
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;  /* ابدأ تحت الشاشة بشوية */
+  width: 20px;
+  height: 20px;
+  background: rgba(0, 183, 255, 0.25); /* ✅ أزرق مائي */
+  border-radius: 50%;
+  animation: rise 12s infinite ease-in;
+  animation-delay: var(--delay, 0s); /* خليها تأخير اختياري */
+}
+
+/* الوضع الليلي */
+body.dark-mode .bubble {
+  background: rgba(255, 255, 255, 0.555); 
+}
+
+/* الوضع النهاري */
+body.light-mode .bubble {
+  background: rgba(0, 63, 88, 0.548); 
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes waveAnimation {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ابقي باقي العناصر فوق بمستوى z أعلى */
+header, main, footer, section {
+  position: relative;
+  z-index: 10;
+}
+
+/* الوضع النهاري */
+body.light-mode {
+  background-color: #e0f7f7;
+  color: #00314d;
+}
+
+/* الوضع الليلي */
+body.dark-mode {
+  background-color: #001a33;
+  color: #a0d8d3;
+}
+
+
+
+/* هيدر */
+header {
+  margin-bottom: 1rem; /* أو 2rem حسب الحاجة */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: white;
+  padding: 0.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem;
+  flex-wrap: nowrap;
+}
+
+.logo {
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav-links li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.5rem 1.2rem;       /* حجم داخلي يجعل الزر بيضاوي */
+  border-radius: 999px;         /* يجعل الشكل بيضاوي جداً */
+  
+  font-size: 1rem;
+  font-weight: bold;
+
+  color: white;
+  background-color: #248bbb;
+  text-decoration: none;
+
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s, transform 0.3s;
+
+  animation: floatX 2s ease-in-out infinite;
+}
+
+
+
+@keyframes floatX {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.nav-links li:nth-child(1) a {
+  animation-delay: 0s;
+}
+.nav-links li:nth-child(2) a {
+  animation-delay: 0.3s;
+}
+.nav-links li:nth-child(3) a {
+  animation-delay: 0.6s;
+}
+.nav-links li:nth-child(4) a {
+  animation-delay: 0.9s;
+}
+/* زيد حسب عدد العناصر */
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background-color: white;
+  color: #006199;
+  border-radius: 999px;         /* نحافظ على الشكل البيضاوي */
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.nav-links li a.active {
+  background-color: white;
+  color: #006199;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.mode-toggle {
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  padding: 0.3rem 0.8rem;
+  font-size: 1.3rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.mode-toggle:hover {
+  background-color: white;
+  color: #004299;
+}
+
+/* محتوى الصفحة */
+main {
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* فوتر */
+footer {
+  color: #ffffff;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* لضمان أن الفوتر يظل بأسفل الصفحة */
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* يتمدد ليملأ الفراغ ويجعل الفوتر بأسفل الصفحة */
+}
+
+footer a {
+  color: #003028;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+footer a:hover {
+  background-color: rgba(0, 68, 51, 0.575);
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.social-icon {
+  color: #ffffff;
+  margin: 0 0.5rem;
+  font-size: 1.6rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icon:hover {
+  color: #ffffff;
+  transform: scale(1.2);
+}
+
+body.dark-mode footer {
+  color: #a0d8d3;
+}
+
+.social-icon {
+  color: #00e6bf;
+  margin: 0 0.5rem;
+  font-size: 1.6rem;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  color: #004d40;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    width: 60px;
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+body.dark-mode {
+  background: linear-gradient(270deg, #00332f, #005a4d, #00332f);
+  background-size: 600% 600%;
+  animation: wave 8s ease infinite;
+}
+
+body.light-mode {
+  background: linear-gradient(270deg, #7aebdf, #4dd6e0, #4fc5cf, #c1f4f8);
+  background-size: 600% 600%;
+  animation: wave 20s ease infinite;
+}
